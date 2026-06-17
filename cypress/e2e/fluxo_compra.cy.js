@@ -1,46 +1,61 @@
 import LoginPage from '../support/page_objects/LoginPage';
 import ProdutosPage from '../support/page_objects/ProdutosPage';
 
-describe('Fluxo de Compra E2E - Loja Sauce Demo (Modo Demonstração)', () => {
+describe('Fluxo de Compra E2E - Loja Sauce Demo', () => {
   
-  it('Deve realizar o login, adicionar produto, preencher dados de pagamento e finalizar a compra com pausas visíveis', () => {
-    // 1. Ações de Login com pausas para visualização
+  // Cenário 01 - Realizar login com usuário e senha correta
+  it('Deve realizar o login, adicionar produto, preencher dados de pagamento e finalizar a compra', () => {
     LoginPage.acessarSite();
-    cy.wait(1500); // Pausa de 1,5 segundos para ver a tela de login vazia
-    
+    cy.wait(1500);
     LoginPage.preencherLogin('standard_user', 'secret_sauce');
-    cy.wait(1500); // Pausa para ver o usuário e senha preenchidos antes de clicar
-    
+    cy.wait(1500);
     LoginPage.clicarNoBotaoLogin();
+    cy.wait(1500);
     cy.url().should('include', '/inventory.html');
-    cy.wait(1500); // Pausa para ver a vitrine de produtos carregada
 
-    // 2. Ações do Carrinho
     ProdutosPage.adicionarProdutoAoCarrinho();
-    cy.wait(1500); // Pausa para visualizar o botão mudando para "Remove" e o ícone do carrinho atualizando
-    
+    cy.wait(1500);
     ProdutosPage.irParaOCarrinho();
+    cy.wait(1500);
     cy.url().should('include', '/cart.html');
+    cy.wait(1500);
     cy.get('[data-test="inventory-item-name"]').should('have.text', 'Sauce Labs Backpack');
-    cy.wait(1500); // Pausa para conferir o item dentro do carrinho
 
-    // 3. Processo de Checkout e Dados Pessoais
     ProdutosPage.clicarEmCheckout();
+    cy.wait(1500);
     cy.url().should('include', '/checkout-step-one.html');
-    cy.wait(1000); // Pausa com o formulário em branco
     
     ProdutosPage.preencherDadosEntrega('Daniela', 'Gonçalves', '70000000');
-    cy.wait(2000); // Pausa longa para ler os dados preenchidos na tela antes do clique interno
-    
+    cy.wait(1500);
     cy.url().should('include', '/checkout-step-two.html');
-    cy.wait(2000); // Pausa na tela de revisão do pagamento e valores totais
+    cy.wait(1500);
 
     ProdutosPage.finalizarPagamento();
 
-    // 4. Validação Final de Compra Concluída
     cy.url().should('include', '/checkout-complete.html');
     cy.get('[data-test="complete-header"]').should('have.text', 'Thank you for your order!');
-    //cy.wait(3000); // Pausa final para contemplar a tela de sucesso
+    cy.wait(1500);
+  });
+
+  // Cenário 02 - Realizar login com usuário e senha incorreta
+  it('Deve exibir mensagem de erro ao tentar logar com uma senha incorreta', () => {
+    LoginPage.acessarSite();
+    cy.wait(1500); // Pausa para ver a tela carregada
+    
+    LoginPage.preencherLogin('standard_user', 'senha_errada_123');
+    cy.wait(1500); // Pausa para ver a senha incorreta digitada na caixa de texto
+    
+    LoginPage.clicarNoBotaoLogin();
+    cy.wait(1500); // Pausa para assistir o disparo do erro pelo sistema
+
+    // VALIDAÇÕES
+    cy.url().should('not.include', '/inventory.html'); 
+    cy.get('[data-test="error"]').should('be.visible');
+    cy.get('[data-test="error"]').should(
+      'contain.text', 
+      'Epic sadface: Username and password do not match any user in this service'
+    );
+    cy.wait(2000); // Pausa final para conferir a mensagem de erro vermelha na tela
   });
 
 });
