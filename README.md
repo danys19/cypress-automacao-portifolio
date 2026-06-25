@@ -38,7 +38,7 @@ Abaixo estão os registros visuais capturados durante a execução automática d
 | Cenário de Teste | Descrição do Passo | Evidência Visual |
 | :--- | :--- | :--- |
 | **Cenário 01: Login** | Autenticação realizada com sucesso e catálogo exibido. | <img src="docs/screenshots/01-login-sucesso.png" width="230"> |
-| **Cenário 02: Checkout** | Jornada feliz finalizada até a tela de agradecimento. | <img src="docs/screenshots/02-compra-finalizada.png" width="230"> |
+| **Cenário 02: Checkout** | Fluxo caminho feliz finalizada até a tela de agradecimento. | <img src="docs/screenshots/02-compra-finalizada.png" width="230"> |
 | **Cenário 03: Segurança** | Alerta vermelho disparado ao tentar usar credenciais inválidas. | <img src="docs/screenshots/03-erro-senha-invalida.png" width="230"> |
 | **Cenário 04: Exceção** | Sistema bloqueia avanço por falta de dados obrigatórios. | <img src="docs/screenshots/04-erro-checkout-vazio.png" width="230"> |
 | **Cenários 05 e 06: Sessão** | Carrinho aberto provando a persistência do item pós-relogin. | <img src="docs/screenshots/05-carrinho-persistente.png" width="230"> |
