@@ -10,7 +10,7 @@ describe('Fluxo de Checkout e Carrinho - Sauce Demo', () => {
     cy.visit('https://saucedemo.com')
   })
 
-  it('Cenário 1: Validação de Checkout com Campos em Branco (Fluxo de Exceção)', () => {
+  it('Cenário 04: Validação de Checkout com Campos em Branco (Fluxo de Exceção)', () => {
     checkoutPage.fazerLogin('standard_user', 'secret_sauce')
     checkoutPage.adicionarProdutoAoCarrinho()
     checkoutPage.irParaOCarrinho()
@@ -24,7 +24,7 @@ describe('Fluxo de Checkout e Carrinho - Sauce Demo', () => {
       cy.wait(1000)
   })
 
-  it('Cenário 2: Adição, Remoção e Esvaziamento do Carrinho', () => {
+  it('Cenário 05: Adição, Remoção e Esvaziamento do Carrinho', () => {
     checkoutPage.fazerLogin('standard_user', 'secret_sauce')
     checkoutPage.adicionarProdutoAoCarrinho()
     checkoutPage.elementos.marcadorCarrinho().should('have.text', '1')
@@ -36,7 +36,7 @@ describe('Fluxo de Checkout e Carrinho - Sauce Demo', () => {
     cy.wait(1000)
   })
 
-  it('Cenário 3: Persistência do Carrinho após Logout e Login (Sessão)', () => {
+  it('Cenário 06: Persistência do Carrinho após Logout e Login (Sessão)', () => {
     checkoutPage.fazerLogin('standard_user', 'secret_sauce')
     checkoutPage.adicionarProdutoAoCarrinho()
     checkoutPage.fazerLogout()
