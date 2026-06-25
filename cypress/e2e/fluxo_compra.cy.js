@@ -3,7 +3,7 @@ import ProdutosPage from '../support/page_objects/ProdutosPage';
 
 describe('Fluxo de Compra E2E - Loja Sauce Demo', () => {
   
-  // Cenário 01 - Realizar login com usuário e senha correta
+  // Cenário 01 - Realizar login com usuário 
   it('Deve realizar o login, adicionar produto, preencher dados de pagamento e finalizar a compra', () => {
     LoginPage.acessarSite();
     cy.wait(1500);
@@ -13,6 +13,7 @@ describe('Fluxo de Compra E2E - Loja Sauce Demo', () => {
     cy.wait(1500);
     cy.url().should('include', '/inventory.html');
 
+    //Cenário 02 - Realizar compra de produto
     ProdutosPage.adicionarProdutoAoCarrinho();
     cy.wait(1500);
     ProdutosPage.irParaOCarrinho();
@@ -24,6 +25,7 @@ describe('Fluxo de Compra E2E - Loja Sauce Demo', () => {
     ProdutosPage.clicarEmCheckout();
     cy.wait(1500);
     cy.url().should('include', '/checkout-step-one.html');
+    
     
     ProdutosPage.preencherDadosEntrega('Daniela', 'Gonçalves', '70000000');
     cy.wait(1500);
@@ -37,7 +39,7 @@ describe('Fluxo de Compra E2E - Loja Sauce Demo', () => {
     cy.wait(1500);
   });
 
-  // Cenário 02 - Realizar login com usuário e senha incorreta
+  // Cenário 03 - Realizar login com senha incorreta
   it('Deve exibir mensagem de erro ao tentar logar com uma senha incorreta', () => {
     LoginPage.acessarSite();
     cy.wait(1500); // Pausa para ver a tela carregada
