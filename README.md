@@ -6,16 +6,6 @@ A cobertura de testes foi desenhada para validar desde a jornada principal de co
 
 ---
 
-## 🛠️ Arquitetura e Boas Práticas Aplicadas
-
-Para elevar o nível de maturidade técnica e manutenibilidade do projeto, a estrutura foi desenhada utilizando conceitos consolidados de mercado:
-
-*   **Page Object Model (POM):** Toda a interação com a interface gráfica e o mapeamento de seletores foram isolados em classes de suporte específicas (`LoginPage.js`, `ProdutosPage.js` e `CheckoutPage.js`). Isso garante o desacoplamento e impede a duplicação de código (*DRY*).
-*   **Seletores Robustos e Estáveis:** Foram priorizados atributos nativos e dedicados a testes (`data-test`), evitando o uso de XPaths frágeis ou classes CSS que quebram facilmente a automação durante alterações no desenvolvimento.
-*   **Simulação de Comportamento Real (Human-like Interaction):** O projeto foi configurado com atrasos cirúrgicos e simulação realista de digitação (`delay`), ideal para auditorias visuais, gravações e apresentações de conformidade funcional em entrevistas técnicas.
-
----
-
 ## 📋 Cenários de Teste Mapeados (01 ao 06)
 
 Os testes estão divididos estrategicamente em dois arquivos de execução:
@@ -37,11 +27,21 @@ Abaixo estão os registros visuais capturados durante a execução automática d
 
 | Cenário de Teste | Descrição do Passo | Evidência Visual |
 | :--- | :--- | :--- |
-| **Cenário 01: Login** | Autenticação realizada com sucesso e apresentação de tela de produtos | <img src="docs/screenshots/01-login-sucesso.png" width="230"> |
+| **Cenário 01: Login** | Autenticação realizada com sucesso e tela de produtos apresentada | <img src="docs/screenshots/01-login-sucesso.png" width="230"> |
 | **Cenário 02: Checkout** | Fluxo caminho feliz finalizado até a tela de agradecimento | <img src="docs/screenshots/02-compra-finalizada.png" width="230"> |
 | **Cenário 03: Segurança** | Alerta vermelho disparado ao tentar usar senha incorreta | <img src="docs/screenshots/03-erro-senha-invalida.png" width="230"> |
 | **Cenário 04: Exceção** | Sistema bloqueia avanço por falta de dados obrigatórios | <img src="docs/screenshots/04-erro-checkout-vazio.png" width="230"> |
 | **Cenários 05 e 06: Sessão** | Carrinho aberto provando a persistência do produto após realizar login novamente | <img src="docs/screenshots/05-carrinho-persistente.png" width="230"> |
+
+---
+
+## 🛠️ Arquitetura e Boas Práticas Aplicadas
+
+Para elevar o nível de maturidade técnica e manutenibilidade do projeto, a estrutura foi desenhada utilizando conceitos consolidados de mercado:
+
+*   **Page Object Model (POM):** Toda a interação com a interface gráfica e o mapeamento de seletores foram isolados em classes de suporte específicas (`LoginPage.js`, `ProdutosPage.js` e `CheckoutPage.js`). Isso garante o desacoplamento e impede a duplicação de código (*DRY*).
+*   **Seletores Robustos e Estáveis:** Foram priorizados atributos nativos e dedicados a testes (`data-test`), evitando o uso de XPaths frágeis ou classes CSS que quebram facilmente a automação durante alterações no desenvolvimento.
+*   **Simulação de Comportamento Real (Human-like Interaction):** O projeto foi configurado com atrasos cirúrgicos e simulação realista de digitação (`delay`), ideal para auditorias visuais, gravações e apresentações de conformidade funcional em entrevistas técnicas.
 
 ---
 
@@ -59,7 +59,7 @@ Caso queira clonar o projeto e rodar a automação na sua máquina, siga os coma
 
 1. **Clone o repositório:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/daniela-goncalves/cypress-automacao-portifolio
    ```
 2. **Entre na pasta do projeto:**
    ```bash
